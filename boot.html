@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#02060f;color:#22f5d0;font-family:monospace;overflow:hidden}
+#c{position:fixed;top:0;left:0;width:100%;height:100%;opacity:.3}
+.w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+img{width:140px;filter:drop-shadow(0 0 20px #22f5d0);animation:p 2.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.55;transform:scale(.95)}}
+h1{font-size:20px;letter-spacing:.3em;margin:20px 0 14px;text-align:center;animation:g 3s infinite}
+@keyframes g{0%,90%,100%{text-shadow:0 0 12px #22f5d0}93%{text-shadow:-3px 0 #f0f,3px 0 #3b82f6}96%{text-shadow:3px 0 #f0f,-3px 0 #3b82f6}}
+#l{width:100%;max-width:340px;height:120px;font-size:12px;line-height:1.5;color:#7fe9d6;overflow:hidden}
+.b{width:100%;max-width:340px;height:14px;border:1px solid #22f5d0;margin-top:16px;padding:2px;box-sizing:border-box;box-shadow:0 0 14px #22f5d055}
+#f{height:100%;width:0;background:repeating-linear-gradient(90deg,#22f5d0 0,#22f5d0 8px,transparent 8px,transparent 11px)}
+#n{margin-top:10px;font-size:12px;letter-spacing:.2em}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="w">
+<img src="logo.png" alt="">
+<h1 id="t">G0D'S 3Y3</h1>
+<div id="l"></div>
+<div class="b"><div id="f"></div></div>
+<div id="n">0x00 [0%]</div>
+</div>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d'),cols=[],ch='01ABCDEF<>/|=+*#$%&@';
+function rs(){c.width=innerWidth;c.height=innerHeight;cols=[];for(var i=0;i<Math.floor(c.width/16);i++)cols[i]=Math.random()*c.height/16}
+rs();addEventListener('resize',rs);
+setInterval(function(){x.fillStyle='rgba(2,6,15,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22f5d0';x.font='14px monospace';
+for(var i=0;i<cols.length;i++){x.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,cols[i]*16);if(cols[i]*16>c.height&&Math.random()>.97)cols[i]=0;cols[i]++}},60);
+var T="G0D'S 3Y3 // V13W",g="#@%&01<>/=+*",el=document.getElementById('t'),k=0;
+var iv=setInterval(function(){var s='';for(var i=0;i<T.length;i++){s+=(i<k||T[i]==' ')?T[i]:g[Math.floor(Math.random()*g.length)]}el.textContent=s;k+=0.4;if(k>T.length)clearInterval(iv)},60);
+var p=0,real=false,done=false,li=0,lg=document.getElementById('l');
+var L=[[0,"> 0x4C1F :: opening uplink"],[12,"> sigil check .......... ok"],[28,"> waking node 4173"],[45,"> decrypting orbital ephemeris"],[62,"> aligning lattice // 3d"],[78,"> feeding the eye"],[92,"> relay answering..."],[100,"> ACCESS GRANTED"]];
+function addLog(s){var d=document.createElement('div');d.textContent=s;lg.appendChild(d);while(lg.children.length>6)lg.removeChild(lg.firstChild)}
+function draw(){document.getElementById('f').style.width=p+'%';var h=Math.round(p*2.55).toString(16).toUpperCase();if(h.length<2)h='0'+h;document.getElementById('n').textContent='0x'+h+' ['+Math.round(p)+'%]';while(li<L.length&&p>=L[li][0]){addLog(L[li][1]);li++}}
+window.gevReady=function(){real=true};
+window.gevFail=function(){done=true;addLog('> RELAY SILENT :: close and reopen the app')};
+setInterval(function(){
+if(done)return;
+if(real){p=Math.min(100,p+4)}else{p=Math.min(90,p+(90-p)*0.015+0.05)}
+draw();
+if(p>=100){done=true}
+},100);
+</script></body></html>
